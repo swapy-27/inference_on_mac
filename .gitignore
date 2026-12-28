@@ -1,0 +1,18 @@
+# Built llama.cpp checkout (~870 MB) — build it locally, see README
+llama.cpp/
+
+# Model weights and download caches (~1 GB) — download locally, see README
+models/
+
+# Local run logs
+*.log
+
+# Local screenshot scratch (blog images live in the portfolio repo)
+output_chunks.png
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,205 @@
+{
+  "prompt": "What is the capital of India?",
+  "runs": [
+    {
+      "ttft_ms": 15.00220800517127,
+      "e2e_ms": 126.10854202648625,
+      "stream_events": 8,
+      "itl_ms": [
+        13.74,
+        13.97,
+        13.489,
+        11.978,
+        11.897,
+        15.503,
+        16.432
+      ],
+      "itl_mean_ms": 13.858535709524793,
+      "itl_median_ms": 13.740291993599385,
+      "tpot_ms": 15.872333431616426,
+      "text": "The capital of India is New Delhi.",
+      "final": {
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 36,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        },
+        "timings": {
+          "cache_n": 35,
+          "prompt_n": 1,
+          "prompt_ms": 14.111,
+          "prompt_per_token_ms": 14.111,
+          "prompt_per_second": 70.86669973779321,
+          "predicted_n": 9,
+          "predicted_ms": 111.099,
+          "predicted_per_token_ms": 13.887375,
+          "predicted_per_second": 72.00784885552525
+        }
+      }
+    },
+    {
+      "ttft_ms": 25.99287504563108,
+      "e2e_ms": 125.17600000137463,
+      "stream_events": 8,
+      "itl_ms": [
+        13.289,
+        11.896,
+        11.911,
+        11.87,
+        11.823,
+        12.68,
+        12.956
+      ],
+      "itl_mean_ms": 12.346571427769959,
+      "itl_median_ms": 11.911499954294413,
+      "tpot_ms": 14.169017850820508,
+      "text": "The capital of India is New Delhi.",
+      "final": {
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 36,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        },
+        "timings": {
+          "cache_n": 35,
+          "prompt_n": 1,
+          "prompt_ms": 24.779,
+          "prompt_per_token_ms": 24.779,
+          "prompt_per_second": 40.35675370273215,
+          "predicted_n": 9,
+          "predicted_ms": 99.196,
+          "predicted_per_token_ms": 12.3995,
+          "predicted_per_second": 80.64841324246946
+        }
+      }
+    },
+    {
+      "ttft_ms": 25.210874970071018,
+      "e2e_ms": 133.51600000169128,
+      "stream_events": 8,
+      "itl_ms": [
+        14.464,
+        13.55,
+        12.736,
+        14.094,
+        14.606,
+        13.548,
+        12.941
+      ],
+      "itl_mean_ms": 13.705494148390633,
+      "itl_median_ms": 13.550415984354913,
+      "tpot_ms": 15.472160718802895,
+      "text": "The capital of India is New Delhi.",
+      "final": {
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 36,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        },
+        "timings": {
+          "cache_n": 35,
+          "prompt_n": 1,
+          "prompt_ms": 23.652,
+          "prompt_per_token_ms": 23.652,
+          "prompt_per_second": 42.27972264501945,
+          "predicted_n": 9,
+          "predicted_ms": 108.299,
+          "predicted_per_token_ms": 13.537375,
+          "predicted_per_second": 73.86956481592627
+        }
+      }
+    },
+    {
+      "ttft_ms": 15.575583965983242,
+      "e2e_ms": 120.0258340104483,
+      "stream_events": 8,
+      "itl_ms": [
+        13.583,
+        14.315,
+        13.605,
+        13.192,
+        12.164,
+        12.487,
+        12.581
+      ],
+      "itl_mean_ms": 13.132255857012101,
+      "itl_median_ms": 13.19170801434666,
+      "tpot_ms": 14.921464292066437,
+      "text": "The capital of India is New Delhi.",
+      "final": {
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 36,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        },
+        "timings": {
+          "cache_n": 35,
+          "prompt_n": 1,
+          "prompt_ms": 13.824,
+          "prompt_per_token_ms": 13.824,
+          "prompt_per_second": 72.33796296296296,
+          "predicted_n": 9,
+          "predicted_ms": 104.465,
+          "predicted_per_token_ms": 13.058125,
+          "predicted_per_second": 76.58067295266356
+        }
+      }
+    },
+    {
+      "ttft_ms": 15.826249960809946,
+      "e2e_ms": 126.7872909666039,
+      "stream_events": 8,
+      "itl_ms": [
+        13.841,
+        14.548,
+        13.643,
+        15.616,
+        12.768,
+        13.166,
+        13.806
+      ],
+      "itl_mean_ms": 13.912547570985875,
+      "itl_median_ms": 13.805666996631771,
+      "tpot_ms": 15.851577286541994,
+      "text": "The capital of India is New Delhi.",
+      "final": {
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 36,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 35
+          }
+        },
+        "timings": {
+          "cache_n": 35,
+          "prompt_n": 1,
+          "prompt_ms": 14.234,
+          "prompt_per_token_ms": 14.234,
+          "prompt_per_second": 70.2543206407194,
+          "predicted_n": 9,
+          "predicted_ms": 110.931,
+          "predicted_per_token_ms": 13.866375,
+          "predicted_per_second": 72.11690149732716
+        }
+      }
+    }
+  ]
+}
