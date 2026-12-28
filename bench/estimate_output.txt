@@ -3,37 +3,37 @@ KV cache: 28,672 B/token = 28 KiB/token (verify: 32768 tokens x 28 KiB = 896 MiB
 FLOPs/token = 2 x params = 3.0874 GFLOP | output head = 0.467 GFLOP (15.1% of total)
 
 == 1. Decode: one token, one forward pass ==
-  read weights: 8.167 ms | math: 0.718 ms | pass floor = max = 8.167 ms -> ceiling 122.4 tok/s
+  read weights: 8.167 ms | math: 0.772 ms | pass floor = max = 8.167 ms -> ceiling 122.4 tok/s
   measured tg128: 86.48 tok/s = 11.56 ms/pass -> effective bandwidth 84.8 GB/s = 70.6% of 120 GB/s
-  read:math ratio at decode = 11.4x
+  read:math ratio at decode = 10.6x
 
 == 2. Arithmetic intensity & crossover ==
   intensity (Q4_K_M): 2 FLOPs / 0.6349 B per weight = 3.15 FLOP/byte
-  M4 ridge point: 4.3 TFLOPS / 120 GB/s = 35.8 FLOP/byte
-  crossover N (tokens per pass): 11.4 tokens
-  for comparison, same GPU with BF16 weights (1 FLOP/byte): 35.8 tokens/pass
+  M4 ridge point: 4.0 TFLOPS / 120 GB/s = 33.3 FLOP/byte
+  crossover N (tokens per pass): 10.6 tokens
+  for comparison, same GPU with BF16 weights (1 FLOP/byte): 33.3 tokens/pass
   H100 SXM (989 TF / 3.35 TB/s) ridge = 295 FLOP/byte -> BF16 crossover ~295 tokens/pass
 
 == 3. Prefill sweep: pass time = N / tok_per_s ==
-      N  floor ms  measured ms  eff. TFLOPS  % of 4.3 TF      limit
-      1       8.2         11.6         0.27          6%       read
-      8       8.2         17.8         1.39         32%       read
-     16      11.5         28.1         1.76         41%       math
-     32      23.0         40.7         2.43         56%       math
-     36      25.8         66.9         1.66         39%       math
-     64      46.0         67.1         2.94         68%       math
-    128      91.9        126.4         3.13         73%       math
-    256     183.8        251.7         3.14         73%       math
-    512     367.6        504.3         3.13         73%       math
-   1024     735.2       1027.8         3.08         72%       math
-   2048    1470.5       2139.2         2.96         69%       math
-   4096    2941.0       4639.8         2.73         63%       math
+      N  floor ms  measured ms  eff. TFLOPS  % of 4.0 TF      limit
+      1       8.2         11.6         0.27          7%       read
+      8       8.2         17.8         1.39         35%       read
+     16      12.3         28.1         1.76         44%       math
+     32      24.7         40.7         2.43         61%       math
+     36      27.8         66.9         1.66         42%       math
+     64      49.4         67.1         2.94         74%       math
+    128      98.8        126.4         3.13         78%       math
+    256     197.6        251.7         3.14         78%       math
+    512     395.2        504.3         3.13         78%       math
+   1024     790.4       1027.8         3.08         77%       math
+   2048    1580.8       2139.2         2.96         74%       math
+   4096    3161.5       4639.8         2.73         68%       math
 
 == 4. The example request: 'What is the capital of India?' ==
   prompt 36 tokens (7 raw + 16 system text + 13 ChatML markers/newlines); generated 9 tokens (8 text pieces + <|im_end|>); 1 prefill + 8 decode passes
-  prefill floor: math 25.8 ms vs read 8.2 ms -> 25.8 ms; measured server prompt_ms median 71.8 ms (501 tok/s)
+  prefill floor: math 27.8 ms vs read 8.2 ms -> 27.8 ms; measured server prompt_ms median 71.8 ms (501 tok/s)
   decode floor: 8 passes, cached 36..43 -> 65.4 ms total (8.18 ms/pass)
-  GPU floor for whole request: 91.3 ms; measured E2E median 196.2 ms (47% of floor)
+  GPU floor for whole request: 93.2 ms; measured E2E median 196.2 ms (48% of floor)
   KV cache after request: (36+9) x 28 KiB = 1.23 MiB
   measured client medians: TTFT 75.8 ms, ITL 14.39 ms, E2E 196.2 ms (server decode 120.3 ms for 9 tokens = 15.0 ms/pass)
 
@@ -49,12 +49,12 @@ FLOPs/token = 2 x params = 3.0874 GFLOP | output head = 0.467 GFLOP (15.1% of to
 
 == 6. Batching floors (B requests, each with 1,000 cached tokens, 1 new token per step) ==
     B  read ms  math ms  step ms  agg tok/s  per-user tok/s
-    1     8.41     0.72     8.41      119.0           119.0
-    2     8.65     1.44     8.65      231.3           115.7
-    4     9.12     2.87     9.12      438.4           109.6
-    8    10.08     5.74    10.08      793.7            99.2
-   16    11.99    11.49    11.99     1334.4            83.4
-   32    15.81    22.98    22.98     1392.7            43.5
+    1     8.41     0.77     8.41      119.0           119.0
+    2     8.65     1.54     8.65      231.3           115.7
+    4     9.12     3.09     9.12      438.4           109.6
+    8    10.08     6.17    10.08      793.7            99.2
+   16    11.99    12.35    12.35     1295.6            81.0
+   32    15.81    24.70    24.70     1295.6            40.5
   measured (llama-server, 36-token prompt, 64 output tokens, cache_prompt=false):
     B=1: per-user ITL 12.0 ms, aggregate 80 tok/s
     B=2: per-user ITL 16.4 ms, aggregate 120 tok/s

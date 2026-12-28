@@ -17,7 +17,7 @@ published memory bandwidth — macOS 15.7, llama.cpp 0.7.0-dev (build 11868, Met
 | KV cache | 28 KiB per token (`2 × 28 layers × 2 KV heads × 128 × 2 bytes`); 896 MiB at 32k context |
 | Decode ceiling at 120 GB/s | 8.17 ms → 122 tok/s |
 | Measured decode (`tg128`) | **86.5 tok/s** → 84.8 GB/s effective (71% of peak) |
-| Measured prefill (`pp512`) | 1,015–1,062 tok/s (~3.1–3.3 TFLOPS, ~73–76% of ~4.3 TFLOPS FP32 estimate) |
+| Measured prefill (`pp512`) | 1,015–1,062 tok/s (~3.1–3.3 TFLOPS; ~78–82% of a ~4.0 TFLOPS FP32 estimate) |
 | "What is the capital of India?" | 36 templated tokens → 9 generated (8 text + `<|im_end|>`) |
 | Request latency, cold cache | TTFT 75.8 ms · ITL 14.4 ms · E2E 196 ms (medians, 5 runs) |
 | Decode at 32k context | 39.8 tok/s (KV read ≈ weight read) |
@@ -224,8 +224,12 @@ python3 bench/measure_concurrency.py                   # 1, 2, 4 concurrent stre
 
 - The M4 is fanless; repeated runs drift 5–10% as it warms up. Treat the numbers as ±10%
   and compare medians, not single runs.
-- ~4.3 TFLOPS FP32 is derived (10 cores × 128 lanes × 2 × ~1.6 GHz); Apple does not publish
-  a GPU FP32 figure. 120 GB/s is Apple's published memory bandwidth.
+- ~4.0 TFLOPS FP32 is an estimate (10 cores × 128 lanes × 2 × 1.578 GHz). Apple does not
+  publish a GPU TFLOPS figure, and llama.cpp's Metal prefill kernels use 16-bit math
+  (simdgroup half), which can run up to 2× faster on Apple GPUs. Treat "% of peak" figures
+  and the crossover (≈11 tokens/pass vs FP32, ≈21 vs 2× FP16) as rough estimates — the
+  measured tokens/s, decode speed and KV-cache numbers do not depend on them.
+  120 GB/s is Apple's published memory bandwidth.
 - q8_0 KV cache halves memory (476 vs 896 MiB at 32k) but gave no decode speed-up at 16k
   depth on this backend (54.3 vs 54.2 tok/s with flash attention on).
 - See [`notes/what-is-inference-real-numbers.md`](notes/what-is-inference-real-numbers.md)

@@ -19,7 +19,7 @@ EFFECTIVE_BPW = WEIGHT_BYTES * 8 / PARAMS            # 5.08 bits/weight
 
 # ---- M4 (base) hardware constants ----
 BANDWIDTH = 120e9                 # published unified memory bandwidth, GB/s
-PEAK_FLOPS = 4.3e12               # derived FP32 GPU peak: 10 cores x 128 lanes x 2 x ~1.6 GHz
+PEAK_FLOPS = 4.0e12               # FP32 estimate: 10 cores x 128 lanes x 2 x 1.578 GHz (FP16 kernels may reach up to 2x)
 FLOPS_PER_TOKEN = 2 * PARAMS      # 3.087 GFLOP per token (dense forwards)
 
 # ---- measurements (this machine, 2026-12-28) ----
@@ -70,12 +70,12 @@ def main():
     print(f"  H100 SXM (989 TF / 3.35 TB/s) ridge = {989e12/3.35e12:.0f} FLOP/byte -> BF16 crossover ~295 tokens/pass")
 
     print("\n== 3. Prefill sweep: pass time = N / tok_per_s ==")
-    print(f"  {'N':>5} {'floor ms':>9} {'measured ms':>12} {'eff. TFLOPS':>12} {'% of 4.3 TF':>12} {'limit':>10}")
+    print(f"  {'N':>5} {'floor ms':>9} {'measured ms':>12} {'eff. TFLOPS':>12} {'% of 4.0 TF':>12} {'limit':>10}")
     for n, tps in PREFILL_SWEEP:
         pm = n / tps * 1000
         eff_tf = n * FLOPS_PER_TOKEN / (pm / 1000) / 1e12
         bound = "math" if math_ms(n) > read_ms(WEIGHT_BYTES) else "read"
-        print(f"  {n:>5} {pass_ms(n):>9.1f} {pm:>12.1f} {eff_tf:>12.2f} {eff_tf/4.3:>11.0%} {bound:>10}")
+        print(f"  {n:>5} {pass_ms(n):>9.1f} {pm:>12.1f} {eff_tf:>12.2f} {eff_tf/4.0:>11.0%} {bound:>10}")
 
     print("\n== 4. The example request: 'What is the capital of India?' ==")
     P, G = 36, 9          # prompt tokens (templated), generated tokens incl. <|im_end|>
